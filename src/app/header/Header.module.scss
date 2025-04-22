@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap');
+
+.header {
+  padding-top: 30px;
+  .container {
+    display: flex;
+    justify-content: center;
+  }
+  .title {
+    color: #d4af37;
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 600;
+    font-size: 40px;
+  }
+}

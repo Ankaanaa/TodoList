@@ -1,3 +1,18 @@
 .main__page {
   color: #e5e1dc;
+
+  .main__body {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .main__heroImage {
+    width: 150px;
+    height: 250px;
+  }
+
+  .main__column__2 {
+    border: 1px solid green;
+    flex-basis: 79%;
+  }
 }

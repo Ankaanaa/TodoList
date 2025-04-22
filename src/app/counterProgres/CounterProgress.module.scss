@@ -1,0 +1,29 @@
+.CounterProg {
+  width: 100%;
+  .CounterProg__body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid red;
+    width: 100%;
+  }
+
+  .CounterProg__heroClass {
+    color: #d4af37;
+    font-size: 24px;
+  }
+
+  .CounterProg__progressStat {
+    color: #e5e1dc;
+    font-size: 21px;
+  }
+
+  .CounterProg__progressBar {
+    margin-top: 10px;
+    background-color: #05020c;
+    border: 1px solid #1e1420;
+    border-radius: 25px;
+    width: 100%;
+    height: 20px;
+  }
+}

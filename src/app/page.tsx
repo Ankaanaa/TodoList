@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import CounterProgres from './counterProgres/CounterProgres'
 import HeroFrame from './heroFrame/HeroFrame'
 import styles from './page.module.scss'
 
@@ -18,7 +19,17 @@ export default function renderMainPage() {
     <div className={styles.main__page}>
       <div className={styles.main__body}>
         <div className={styles.main__column}>
-          <HeroFrame level={user.level} />
+          <div className={styles.main__heroImage}>
+            <HeroFrame level={user.level} />
+          </div>
+        </div>
+        <div className={styles.main__column__2}>
+          <CounterProgres
+            totalXp={user.totalXp}
+            level={user.level}
+            currentXp={user.currentXp}
+            setUser={setUser}
+          />
         </div>
       </div>
     </div>

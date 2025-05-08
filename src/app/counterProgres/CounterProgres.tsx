@@ -6,9 +6,9 @@ type User = {
   currentXp: number
   totalXp: number
 }
+
 interface iXpProgress {
   currentXp: number
-  totalXp: number
   level: number
   setUser: Dispatch<SetStateAction<User>>
 }
@@ -40,10 +40,36 @@ const CounterProgres = (props: iXpProgress) => {
 
   const percentageFullnessProgressBar =
     (props.currentXp / levelXpRequirements[props.level]) * 100
+
+  useEffect(() => {
+    if (props.level < 5) {
+      if (props.currentXp >= levelXpRequirements[props.level]) {
+        props.setUser((prev) => ({
+          totalXp: prev.totalXp + prev.currentXp,
+          level: prev.level + 1,
+          currentXp: 0,
+        }))
+      }
+    }
+  }, [props.currentXp])
+
+  const prov = () => {
+    props.setUser((prev) => ({
+      ...prev,
+      currentXp: prev.currentXp + 5,
+    }))
+  }
   return (
     <div className={style.CounterProg}>
       <div className={style.CounterProg__body}>
-        <div className={style.CounterProg__heroClass}>{heroClassName}</div>
+        <div
+          className={style.CounterProg__heroClass}
+          onClick={() => {
+            prov()
+          }}
+        >
+          {heroClassName}
+        </div>
         <div className={style.CounterProg__progressStat}>
           {props.currentXp} / {levelXpRequirements[props.level]} XP
         </div>
@@ -55,6 +81,7 @@ const CounterProgres = (props: iXpProgress) => {
             backgroundColor: '#d4af37',
             height: '100%',
             borderRadius: '25px',
+            maxWidth: '100%',
           }}
         />
       </div>

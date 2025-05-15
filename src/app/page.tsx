@@ -4,13 +4,14 @@ import CreateTodoForm from './CreateTodoForm/CreateTodoForm'
 import CounterProgres from './counterProgres/CounterProgres'
 import HeroFrame from './heroFrame/HeroFrame'
 import styles from './page.module.scss'
-type User = {
+import TodoList from './todoList/TodoList'
+export type User = {
   level: number
   currentXp: number
   totalXp: number
 }
 
-type TodoCreation = {
+export type TodoCreation = {
   title: string
   points: string
 }
@@ -68,6 +69,12 @@ export default function renderMainPage() {
           />
         </div>
       </div>
+      <TodoList
+        titleAndPointsTodo={titleAndPointsTodo}
+        setTitleAndPointsTodo={setTitleAndPointsTodo}
+        setUser={setUser}
+        user={user}
+      />
     </div>
   )
 }

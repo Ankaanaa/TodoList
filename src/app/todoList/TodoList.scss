@@ -1,0 +1,53 @@
+.todoList {
+  margin-top: 40px;
+  background-color: #2a262f;
+  border-radius: 10px;
+  padding: 20px;
+
+  .todoList__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+
+    &:first-of-type {
+      margin-top: 0px;
+    }
+  }
+  .todoList__imageGreen {
+    border: 3px solid #69b578;
+    padding: 4px;
+  }
+  .todoList__imageBlue {
+    border: 3px solid #5085a5;
+    padding: 4px;
+  }
+  .todoList__imageRed {
+    border: 3px solid #a02d2d;
+    padding: 4px;
+  }
+
+  .todoList__title {
+    flex-basis: 70%;
+    font-size: 18px;
+  }
+  .todoList__points {
+    flex-basis: 10%;
+  }
+
+  .todoList__ease {
+    color: #69b578;
+    width: 43px;
+    height: 43px;
+  }
+  .todoList__medium {
+    color: #5085a5;
+    width: 43px;
+    height: 43px;
+  }
+  .todoList__hard {
+    color: #a02d2d;
+    width: 43px;
+    height: 43px;
+  }
+}

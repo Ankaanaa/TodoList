@@ -53,23 +53,10 @@ const CounterProgres = (props: iXpProgress) => {
     }
   }, [props.currentXp])
 
-  const prov = () => {
-    props.setUser((prev) => ({
-      ...prev,
-      currentXp: prev.currentXp + 5,
-    }))
-  }
   return (
     <div className={style.CounterProg}>
       <div className={style.CounterProg__body}>
-        <div
-          className={style.CounterProg__heroClass}
-          onClick={() => {
-            prov()
-          }}
-        >
-          {heroClassName}
-        </div>
+        <div className={style.CounterProg__heroClass}>{heroClassName}</div>
         <div className={style.CounterProg__progressStat}>
           {props.currentXp} / {levelXpRequirements[props.level]} XP
         </div>

@@ -1,17 +1,11 @@
 'use client'
 
-//TODO Сделать коммит о полном функционале создания todo
-
 import { Dispatch, SetStateAction, useState } from 'react'
+import type { TodoCreation } from '../page'
 import './CreatTodoF.scss'
 interface props {
   titleAndPointsTodo: TodoCreation[]
   setTitleAndPointsTodo: Dispatch<SetStateAction<TodoCreation[]>>
-}
-
-type TodoCreation = {
-  title: string
-  points: string
 }
 
 interface IDifficulties {
@@ -73,11 +67,13 @@ const CreateTodoForm = (props: props) => {
   }
 
   const CreateTodo = () => {
-    props.setTitleAndPointsTodo((prev) => ({
+    props.setTitleAndPointsTodo((prev) => [
       ...prev,
-      title: title,
-      points: select,
-    }))
+      {
+        title: title,
+        points: select,
+      },
+    ])
     setTitle('')
   }
 

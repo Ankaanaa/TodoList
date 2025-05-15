@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useLayoutEffect, useState } from 'react'
+import CreateTodoForm from './CreateTodoForm/CreateTodoForm'
 import CounterProgres from './counterProgres/CounterProgres'
 import HeroFrame from './heroFrame/HeroFrame'
 import styles from './page.module.scss'
@@ -8,6 +9,11 @@ type User = {
   currentXp: number
   totalXp: number
 }
+
+type TodoCreation = {
+  title: string
+  points: string
+}
 export default function renderMainPage() {
   const [user, setUser] = useState<User>({
     level: 1,
@@ -15,6 +21,9 @@ export default function renderMainPage() {
     totalXp: 0,
   })
   const [loading, setLoading] = useState(true)
+  const [titleAndPointsTodo, setTitleAndPointsTodo] = useState<TodoCreation[]>(
+    []
+  )
 
   useLayoutEffect(() => {
     const user = localStorage.getItem('user')
@@ -44,6 +53,7 @@ export default function renderMainPage() {
         <div className={styles.main__column}>
           <div className={styles.main__heroImage}>
             <HeroFrame level={user.level} />
+            <div className={styles.main__quests}>Your Quests</div>
           </div>
         </div>
         <div className={styles.main__column__2}>
@@ -51,6 +61,10 @@ export default function renderMainPage() {
             setUser={setUser}
             level={user.level}
             currentXp={user.currentXp}
+          />
+          <CreateTodoForm
+            titleAndPointsTodo={titleAndPointsTodo}
+            setTitleAndPointsTodo={setTitleAndPointsTodo}
           />
         </div>
       </div>

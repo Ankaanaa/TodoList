@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap');
+
 .main__page {
   color: #e5e1dc;
 
@@ -12,7 +14,15 @@
   }
 
   .main__column__2 {
-    border: 1px solid green;
+    // border: 1px solid green;
     flex-basis: 79%;
+  }
+
+  .main__quests {
+    margin-top: 180px;
+    font-family: 'Cinzel Decorative', serif;
+    color: #7b5eb4;
+    font-weight: 600;
+    font-size: 20px;
   }
 }

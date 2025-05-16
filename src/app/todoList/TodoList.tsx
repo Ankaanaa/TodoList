@@ -56,9 +56,19 @@ const TodoList = (props: IProps) => {
               icon={GetImageDependingOnPoints(Number(el.points))}
             />
           </div>
-          <div className='todoList__title'>{el.title}</div>
+          <div className='todoList__title'>
+            <div>{el.title}</div>
+          </div>
           <div className='todoList__points'>{el.points} XP</div>
-          <div onClick={() => DoneTodo(index, Number(el.points))}>but</div>
+          <div className='todoList__checkbox'>
+            <label className='custom-checkbox'>
+              <input
+                onClick={() => DoneTodo(index, Number(el.points))}
+                type='checkbox'
+              />
+              <span className='checkmark'></span>
+            </label>
+          </div>
         </div>
       )
     }

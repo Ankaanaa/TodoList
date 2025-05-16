@@ -1,14 +1,18 @@
 .todoList {
   margin-top: 40px;
-  background-color: #2a262f;
   border-radius: 10px;
-  padding: 20px;
+  // padding: 20px;
 
   .todoList__body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: #2a262f;
+    padding: 20px;
     margin-top: 25px;
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
 
     &:first-of-type {
       margin-top: 0px;
@@ -17,19 +21,28 @@
   .todoList__imageGreen {
     border: 3px solid #69b578;
     padding: 4px;
+    flex-basis: 5%;
   }
   .todoList__imageBlue {
     border: 3px solid #5085a5;
     padding: 4px;
+    flex-basis: 5%;
   }
   .todoList__imageRed {
     border: 3px solid #a02d2d;
     padding: 4px;
+    flex-basis: 5%;
   }
 
   .todoList__title {
     flex-basis: 70%;
     font-size: 18px;
+    padding-left: 10px;
+    padding-right: 10px;
+    max-width: 70%;
+    // word-wrap: break-word;
+    // overflow-wrap: break-word;
+    height: 100%;
   }
   .todoList__points {
     flex-basis: 10%;
@@ -40,6 +53,9 @@
     width: 43px;
     height: 43px;
   }
+  .todoList__checkbox {
+    flex-basis: 5%;
+  }
   .todoList__medium {
     color: #5085a5;
     width: 43px;
@@ -49,5 +65,38 @@
     color: #a02d2d;
     width: 43px;
     height: 43px;
+  }
+
+  .custom-checkbox {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .custom-checkbox input {
+    opacity: 0;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  .checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: #000;
+    border-radius: 50%;
+    border: 2px solid #555;
+    display: inline-block;
+    position: relative;
+    transition: all 400ms ease;
+
+    &:hover {
+      background-color: #d4af37;
+    }
+  }
+
+  @media (max-width: 488px) {
+    .todoList__title {
+      flex-basis: 60%;
+    }
   }
 }

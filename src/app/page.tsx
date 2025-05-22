@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import CreateTodoForm from './CreateTodoForm/CreateTodoForm'
-import CounterProgres from './counterProgres/CounterProgres'
+import CounterProgress from './counterProgres/CounterProgres'
 import HeroFrame from './heroFrame/HeroFrame'
 import styles from './page.module.scss'
 import TodoList from './todoList/TodoList'
@@ -23,8 +23,18 @@ export default function renderMainPage() {
   })
   const [loading, setLoading] = useState(true)
   const [titleAndPointsTodo, setTitleAndPointsTodo] = useState<TodoCreation[]>(
-    []
+    () => {
+      if (typeof window !== 'undefined') {
+        const GetSavedTodo = localStorage.getItem('todo')
+        return GetSavedTodo ? JSON.parse(GetSavedTodo) : []
+      }
+      return []
+    }
   )
+
+  useEffect(() => {
+    localStorage.setItem('todo', JSON.stringify(titleAndPointsTodo))
+  }, [titleAndPointsTodo])
 
   useLayoutEffect(() => {
     const user = localStorage.getItem('user')
@@ -58,7 +68,7 @@ export default function renderMainPage() {
           </div>
         </div>
         <div className={styles.main__column__2}>
-          <CounterProgres
+          <CounterProgress
             setUser={setUser}
             level={user.level}
             currentXp={user.currentXp}

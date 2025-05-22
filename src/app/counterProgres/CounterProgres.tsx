@@ -1,42 +1,29 @@
 'use client'
 import { Dispatch, SetStateAction, useEffect, useState } from 'react'
+import type { User } from '../page'
 import style from './CounterProgress.module.scss'
-type User = {
-  level: number
-  currentXp: number
-  totalXp: number
-}
 
-interface iXpProgress {
+interface IProps {
   currentXp: number
   level: number
   setUser: Dispatch<SetStateAction<User>>
 }
+const ClassNameHeroForLvl = [
+  '#',
+  'Novice',
+  'Apprentice',
+  'Adventurer',
+  'Champion',
+  'Mythic Hero',
+]
+const levelXpRequirements = [10, 100, 150, 200, 250, 300]
 
-const CounterProgres = (props: iXpProgress) => {
+const CounterProgress = (props: IProps) => {
   const [heroClassName, setHeroClassName] = useState('')
 
   useEffect(() => {
-    setHeroClassName(GetClassNameHeroForLvl())
+    setHeroClassName(ClassNameHeroForLvl[props.level])
   }, [props.level])
-
-  const GetClassNameHeroForLvl = () => {
-    switch (props.level) {
-      case 1:
-        return 'Novice'
-      case 2:
-        return 'Apprentice'
-      case 3:
-        return 'Adventurer'
-      case 4:
-        return 'Champion'
-      case 5:
-        return 'Mythic Hero'
-      default:
-        return 'Novice'
-    }
-  }
-  const levelXpRequirements = [10, 100, 150, 200, 250, 300]
 
   const percentageFullnessProgressBar =
     (props.currentXp / levelXpRequirements[props.level]) * 100
@@ -76,4 +63,4 @@ const CounterProgres = (props: iXpProgress) => {
   )
 }
 
-export default CounterProgres
+export default CounterProgress

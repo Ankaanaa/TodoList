@@ -32,18 +32,20 @@ const TodoList = (props: IProps) => {
     if (points === 100) return faDragon
     return faScroll
   }
-
   const DoneTodo = (index: number, points: number) => {
-    props.setUser((prev) => ({
-      ...prev,
-      currentXp: prev.currentXp + points,
-      totalXp: prev.totalXp + points,
-    }))
+    AddPointsUserForDoneTodo(points)
     props.setTitleAndPointsTodo((prev) => {
       const newArr = [...prev]
       newArr.splice(index, 1)
       return newArr
     })
+  }
+  const AddPointsUserForDoneTodo = (points: number) => {
+    props.setUser((prev) => ({
+      ...prev,
+      currentXp: prev.currentXp + points,
+      totalXp: prev.totalXp + points,
+    }))
   }
 
   const ConstructTodo = props.titleAndPointsTodo.map(

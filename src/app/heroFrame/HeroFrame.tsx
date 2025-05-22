@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import './heroImg.scss'
-interface ILevel {
+interface IProps {
   level: number
 }
-const HeroFrame = (props: ILevel) => {
+const HeroFrame = (props: IProps) => {
   const GetPhotoHeroForLvl = () => {
     switch (props.level) {
       case 1:
@@ -20,7 +20,6 @@ const HeroFrame = (props: ILevel) => {
         return 'https://i.postimg.cc/c4FzXwpk/hero1.png'
     }
   }
-
   return (
     <>
       <Image

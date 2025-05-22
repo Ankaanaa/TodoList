@@ -3,7 +3,7 @@
 import { Dispatch, SetStateAction, useState } from 'react'
 import type { TodoCreation } from '../page'
 import './CreatTodoF.scss'
-interface props {
+interface IProps {
   titleAndPointsTodo: TodoCreation[]
   setTitleAndPointsTodo: Dispatch<SetStateAction<TodoCreation[]>>
 }
@@ -19,20 +19,12 @@ const DifficultiesArr = [
   { Complexity: 'Hard', points: '100' },
 ]
 
-const CreateTodoForm = (props: props) => {
+const CreateTodoForm = (props: IProps) => {
   const [Difficulties, setDifficulties] =
     useState<IDifficulties[]>(DifficultiesArr)
   const [select, setSelect] = useState('25')
   const [title, setTitle] = useState('')
   const [isEnoughInputLength, setIsEnoughInputLength] = useState<boolean>(true)
-
-  const mapDifficulties = Difficulties.map((el: IDifficulties) => {
-    return (
-      <option key={el.Complexity} value={el.points}>
-        {el.Complexity}
-      </option>
-    )
-  })
 
   const DisplayingSelectedItem = (
     event: React.ChangeEvent<HTMLSelectElement>
@@ -84,6 +76,15 @@ const CreateTodoForm = (props: props) => {
       setIsEnoughInputLength(true)
     }, 4000)
   }
+
+  const mapDifficulties = Difficulties.map((el: IDifficulties) => {
+    return (
+      <option key={el.Complexity} value={el.points}>
+        {el.Complexity}
+      </option>
+    )
+  })
+
   return (
     <div className='form'>
       <div className='form__title'>New Quest</div>

@@ -15,7 +15,7 @@ export type TodoCreation = {
   title: string
   points: string
 }
-export default function renderMainPage() {
+export default function RenderMainPage() {
   const [user, setUser] = useState<User>({
     level: 1,
     currentXp: 0,
